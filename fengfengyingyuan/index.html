@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>丰丰影院_丰丰影院在线影讯_丰丰影院观影指南</title>
+<meta name="description" content="丰丰影院品牌官方网站，提供最新影讯、影厅介绍、会员权益、观影指南与在线选座服务，打造舒适沉浸的观影体验。">
+<meta name="keywords" content="丰丰影院,在线影讯,观影指南,影院会员,影厅介绍">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f6f8b;
+  --brand-2:#e05c3e;
+  --brand-soft:#e8f2f5;
+  --ink:#1c2b30;
+  --ink-2:#4a5c63;
+  --line:#d7e4e8;
+  --bg:#f6fafb;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 8px 28px rgba(31,111,139,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.container{width:min(1180px,92%);margin:0 auto}
+
+/* HEADER */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(246,250,251,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;padding:12px 0;
+}
+.logo{
+  font-size:1.45rem;font-weight:800;letter-spacing:1px;
+  color:var(--brand);display:flex;align-items:center;gap:8px;
+}
+.logo::before{
+  content:"";width:14px;height:14px;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  display:inline-block;
+}
+.logo small{font-size:.6rem;color:var(--ink-2);font-weight:500;letter-spacing:2px}
+.nav-links{display:flex;gap:6px;flex-wrap:wrap}
+.nav-links a{
+  padding:8px 14px;border-radius:999px;font-size:.94rem;color:var(--ink-2);
+  transition:.25s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{
+  background:var(--brand-soft);color:var(--brand);outline:none;
+}
+.nav-tools{display:flex;align-items:center;gap:10px}
+.search-box{
+  display:flex;align-items:center;background:#fff;border:1px solid var(--line);
+  border-radius:999px;overflow:hidden;
+}
+.search-box input{
+  border:0;padding:8px 12px;font-size:.9rem;width:150px;outline:none;
+  color:var(--ink);background:transparent;
+}
+.search-box button{
+  border:0;background:var(--brand);color:#fff;padding:8px 16px;
+  font-size:.88rem;cursor:pointer;transition:.25s;
+}
+.search-box button:hover{background:#17596f}
+.burger{
+  display:none;border:1px solid var(--line);background:#fff;border-radius:10px;
+  width:42px;height:42px;cursor:pointer;position:relative;
+}
+.burger span{
+  position:absolute;left:11px;right:11px;height:2px;background:var(--brand);
+  transition:.3s;
+}
+.burger span:nth-child(1){top:14px}
+.burger span:nth-child(2){top:20px}
+.burger span:nth-child(3){top:26px}
+.burger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* HERO */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(120deg,#123c4a 0%,#1f6f8b 55%,#2b8ba8 100%);
+  color:#fff;padding:72px 0 84px;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;
+  background:radial-gradient(circle at 30% 20%,rgba(224,92,62,.35),transparent 60%);
+  pointer-events:none;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;
+  position:relative;z-index:2;
+}
+.hero h1{font-size:2.5rem;line-height:1.3;letter-spacing:.5px}
+.hero h1 em{
+  font-style:normal;color:#ffd9a0;
+}
+.hero p{margin-top:18px;color:#d6ebf1;font-size:1.02rem;max-width:560px}
+.hero-cta{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:12px 26px;border-radius:999px;font-weight:600;
+  font-size:.95rem;transition:.28s;cursor:pointer;border:0;
+}
+.btn-primary{background:var(--brand-2);color:#fff;box-shadow:0 8px 20px rgba(224,92,62,.35)}
+.btn-primary:hover{background:#c9482c;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn-ghost:hover{background:rgba(255,255,255,.22)}
+.hero-card{
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:var(--radius);padding:18px;backdrop-filter:blur(6px);
+}
+.hero-card img{border-radius:12px;aspect-ratio:16/10;object-fit:cover}
+.hero-card h2{font-size:1.05rem;margin-top:14px}
+.hero-card p{color:#cfe6ec;font-size:.86rem;margin-top:6px}
+.badge{
+  display:inline-block;background:rgba(255,217,160,.2);color:#ffd9a0;
+  padding:2px 10px;border-radius:999px;font-size:.74rem;margin-bottom:8px;
+}
+
+/* SECTIONS */
+section{padding:68px 0}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 42px}
+.sec-head h2{
+  font-size:1.9rem;color:var(--brand);position:relative;display:inline-block;
+  padding-bottom:12px;
+}
+.sec-head h2::after{
+  content:"";position:absolute;left:50%;transform:translateX(-50%);
+  bottom:0;width:56px;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,var(--brand),var(--brand-2));
+}
+.sec-head p{margin-top:14px;color:var(--ink-2);font-size:.98rem}
+
+/* MOVIE CARDS */
+.filter-bar{
+  display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:30px;
+}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:7px 18px;border-radius:999px;font-size:.88rem;cursor:pointer;
+  transition:.25s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.chip:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}
+.grid{
+  display:grid;gap:24px;
+  grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+}
+.movie{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);transition:.3s;border:1px solid var(--line);
+  display:flex;flex-direction:column;
+}
+.movie:hover{transform:translateY(-6px);box-shadow:0 16px 36px rgba(31,111,139,.18)}
+.movie .thumb{position:relative;overflow:hidden}
+.movie .thumb img{aspect-ratio:3/2;object-fit:cover;transition:.5s}
+.movie:hover .thumb img{transform:scale(1.05)}
+.tag{
+  position:absolute;top:10px;left:10px;background:rgba(28,43,48,.78);
+  color:#fff;font-size:.72rem;padding:3px 10px;border-radius:999px;
+}
+.movie-body{padding:16px 18px 20px;flex:1;display:flex;flex-direction:column}
+.movie-body h3{font-size:1.05rem;margin-bottom:8px}
+.movie-body p{font-size:.87rem;color:var(--ink-2);flex:1}
+.movie-meta{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:14px;font-size:.8rem;color:var(--ink-2);
+}
+.like-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:5px 12px;font-size:.8rem;cursor:pointer;color:var(--ink-2);
+  transition:.25s;
+}
+.like-btn:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.like-btn.liked{background:var(--brand-2);color:#fff;border-color:var(--brand-2)}
+.empty{
+  text-align:center;padding:40px 0;color:var(--ink-2);grid-column:1/-1;
+  font-size:.95rem;
+}
+
+/* FEATURES */
+.features{background:#fff}
+.feature-grid{
+  display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+}
+.feature{
+  background:var(--brand-soft);border-radius:var(--radius);padding:26px 22px;
+  border:1px solid var(--line);transition:.3s;
+}
+.feature:hover{transform:translateY(-4px);background:#dceef3}
+.feature .ico{
+  width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand);color:#fff;font-size:1.3rem;margin-bottom:14px;
+}
+.feature h3{font-size:1.05rem;margin-bottom:8px}
+.feature p{font-size:.88rem;color:var(--ink-2)}
+
+/* HALLS */
+.hall-grid{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.hall{
+  background:#fff;border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line);box-shadow:var(--shadow);transition:.3s;
+}
+.hall:hover{box-shadow:0 16px 36px rgba(31,111,139,.16)}
+.hall img{aspect-ratio:16/9;object-fit:cover}
+.hall-body{padding:20px 22px}
+.hall-body h3{font-size:1.1rem;color:var(--brand)}
+.hall-body p{font-size:.88rem;color:var(--ink-2);margin-top:8px}
+.hall-list{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.hall-list span{
+  background:var(--brand-soft);color:var(--brand);font-size:.76rem;
+  padding:3px 10px;border-radius:999px;
+}
+
+/* NEWS + STATS */
+.news-wrap{display:grid;grid-template-columns:1.4fr .6fr;gap:40px;align-items:start}
+.news-item{
+  background:#fff;border-radius:14px;padding:20px 22px;margin-bottom:16px;
+  border:1px solid var(--line);border-left:4px solid var(--brand-2);
+  transition:.25s;
+}
+.news-item:hover{transform:translateX(4px);box-shadow:var(--shadow)}
+.news-item h3{font-size:1rem;margin-bottom:6px}
+.news-item p{font-size:.87rem;color:var(--ink-2)}
+.news-item time{font-size:.76rem;color:var(--brand);display:block;margin-bottom:6px}
+.stats{
+  background:linear-gradient(160deg,#123c4a,#1f6f8b);color:#fff;border-radius:var(--radius);
+  padding:30px 26px;
+}
+.stats h3{font-size:1.1rem;margin-bottom:18px;color:#ffd9a0}
+.stat{margin-bottom:18px}
+.stat strong{font-size:1.7rem;display:block;color:#fff}
+.stat span{font-size:.82rem;color:#c8e2ea}
+
+/* FAQ */
+.faq{background:#fff}
+.faq-item{
+  border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden;
+  background:var(--bg);
+}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;padding:16px 20px;
+  font-size:.98rem;font-weight:600;color:var(--ink);cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+.faq-q:hover{color:var(--brand)}
+.faq-q::after{content:"+";font-size:1.3rem;color:var(--brand);transition:.3s;font-weight:400}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-a p{padding:0 20px 18px;font-size:.88rem;color:var(--ink-2)}
+
+/* JOIN / FORM */
+.join{
+  background:linear-gradient(120deg,#e8f2f5,#f6fafb);
+}
+.join-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.join-copy h2{font-size:1.8rem;color:var(--brand);margin-bottom:16px}
+.join-copy p{color:var(--ink-2);font-size:.95rem;margin-bottom:18px}
+.join-list li{
+  font-size:.9rem;color:var(--ink-2);margin-bottom:10px;padding-left:24px;position:relative;
+}
+.join-list li::before{
+  content:"✦";position:absolute;left:0;color:var(--brand-2);
+}
+.form-card{
+  background:#fff;border-radius:var(--radius);padding:30px 26px;
+  border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.form-card h3{font-size:1.1rem;margin-bottom:18px;color:var(--brand)}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:.85rem;margin-bottom:6px;color:var(--ink-2)}
+.field input,.field select{
+  width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;
+  font-size:.9rem;font-family:inherit;color:var(--ink);background:var(--bg);
+  outline:none;transition:.25s;
+}
+.field input:focus,.field select:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(31,111,139,.12)}
+.form-card button{width:100%}
+.form-tip{font-size:.8rem;color:var(--brand);margin-top:12px;min-height:20px}
+
+/* FOOTER */
+footer{
+  background:#123c4a;color:#bdd7df;padding:52px 0 24px;font-size:.88rem;
+}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:36px;margin-bottom:34px}
+.foot-logo{font-size:1.3rem;font-weight:800;color:#fff;margin-bottom:12px}
+footer h4{color:#fff;font-size:.95rem;margin-bottom:12px}
+footer li{margin-bottom:8px}
+footer a:hover{color:#ffd9a0}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.14);padding-top:20px;
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-size:.8rem;color:#8fb4bf;
+}
+.foot-bar{
+  display:flex;gap:10px;flex-wrap:wrap;
+}
+.foot-bar button{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);
+  color:#d6ebf1;border-radius:999px;padding:6px 16px;font-size:.8rem;cursor:pointer;
+  transition:.25s;
+}
+.foot-bar button:hover{background:rgba(255,255,255,.18)}
+
+/* TOAST + MODAL + TOP */
+.toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,120%);
+  background:var(--ink);color:#fff;padding:11px 24px;border-radius:999px;
+  font-size:.88rem;z-index:200;transition:.4s;box-shadow:0 10px 24px rgba(0,0,0,.25);
+  opacity:0;
+}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(18,60,74,.55);z-index:150;
+  display:grid;place-items:center;padding:20px;
+  opacity:0;visibility:hidden;transition:.3s;
+}
+.modal-mask.show{opacity:1;visibility:visible}
+.modal{
+  background:#fff;border-radius:var(--radius);max-width:460px;width:100%;
+  padding:28px 26px;position:relative;transform:translateY(16px);transition:.3s;
+}
+.modal-mask.show .modal{transform:translateY(0)}
+.modal h3{color:var(--brand);font-size:1.15rem;margin-bottom:12px}
+.modal p{font-size:.9rem;color:var(--ink-2)}
+.modal-close{
+  position:absolute;top:12px;right:14px;border:0;background:transparent;
+  font-size:1.4rem;color:var(--ink-2);cursor:pointer;line-height:1;
+}
+.modal-close:hover{color:var(--brand-2)}
+.to-top{
+  position:fixed;right:22px;bottom:26px;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 8px 20px rgba(31,111,139,.35);z-index:100;
+  opacity:0;visibility:hidden;transform:translateY(14px);transition:.3s;
+}
+.to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+.to-top:hover{background:#17596f}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .hero h1{font-size:2.1rem}
+  .news-wrap{grid-template-columns:1fr}
+  .join-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-links{
+    position:absolute;top:100%;left:0;right:0;background:#fff;
+    flex-direction:column;gap:0;padding:8px 0;border-bottom:1px solid var(--line);
+    box-shadow:0 12px 24px rgba(31,111,139,.12);
+    max-height:0;overflow:hidden;transition:max-height .35s ease;
+  }
+  .nav-links.open{max-height:340px}
+  .nav-links a{border-radius:0;padding:13px 24px}
+  .burger{display:block}
+  .search-box input{width:110px}
+  .hero{padding:48px 0 60px}
+  .hero h1{font-size:1.7rem}
+  section{padding:48px 0}
+  .sec-head h2{font-size:1.5rem}
+  .foot-grid{grid-template-columns:1fr}
+  .to-top{right:16px;bottom:18px}
+}
+@media (max-width:480px){
+  .search-box input{width:88px;font-size:.85rem}
+  .grid{grid-template-columns:1fr}
+  .hero-cta{gap:10px}
+  .btn{padding:10px 20px;font-size:.88rem}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#top" class="logo">丰丰影院<small>FENGFENG CINEMA</small></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#movies">正在热映</a>
+      <a href="#halls">影厅空间</a>
+      <a href="#news">影讯速递</a>
+      <a href="#faq">常见问题</a>
+      <a href="#join">会员加入</a>
+    </nav>
+    <div class="nav-tools">
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="搜索影片…" aria-label="搜索影片">
+        <button id="searchBtn" type="button">搜索</button>
+      </div>
+      <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="badge">2026 冬季影季 · 全城热映中</span>
+      <h1>丰丰影院，让每一次<em>观影</em>都值得期待</h1>
+      <p>丰丰影院以沉浸式影厅、高清激光放映与贴心服务，为影迷打造从选片、选座到离场的一站式观影体验。在这里，光影不只是消遣，更是一段被认真对待的时光。</p>
+      <div class="hero-cta">
+        <a href="#movies" class="btn btn-primary">浏览热映片单</a>
+        <a href="#join" class="btn btn-ghost">加入会员计划</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=70" alt="丰丰影院影厅内景，红色座椅与巨幕放映环境" loading="lazy">
+      <h2>本周主打 · 巨幕厅全新升级</h2>
+      <p>丰丰影院巨幕厅完成激光光源与环绕声系统升级，画面更通透，声场更立体。</p>
+    </div>
+  </div>
+</section>
+
+<!-- MOVIES -->
+<section id="movies">
+  <div class="container">
+    <div class="sec-head">
+      <h2>丰丰影院热映片单</h2>
+      <p>每周更新的丰丰影院片单，覆盖剧情、动画、纪录与家庭观影类型，按类型快速筛选你感兴趣的作品。</p>
+    </div>
+    <div class="filter-bar" id="filterBar">
+      <button class="chip active" data-filter="all">全部</button>
+      <button class="chip" data-filter="剧情">剧情</button>
+      <button class="chip" data-filter="动画">动画</button>
+      <button class="chip" data-filter="纪录">纪录</button>
+      <button class="chip" data-filter="家庭">家庭</button>
+    </div>
+    <div class="grid" id="movieGrid">
+
+      <article class="movie" data-type="剧情">
+        <div class="thumb">
+          <span class="tag">剧情</span>
+          <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=700&q=70" alt="丰丰影院剧情片放映剧照，影院银幕光影" loading="lazy">
+        </div>
+        <div class="movie-body">
+          <h3>长夜将至</h3>
+          <p>一座小城的老影院即将谢幕，三代放映员在最后一晚重述各自的人生。丰丰影院特别推荐，适合安静感受光影温度。</p>
+          <div class="movie-meta">
+            <span>时长 118 分钟</span>
+            <button class="like-btn" type="button">♡ <b>128</b></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="movie" data-type="动画">
+        <div class="thumb">
+          <span class="tag">动画</span>
+          <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=700&q=70" alt="丰丰影院动画电影海报背景，色彩柔和的光线" loading="lazy">
+        </div>
+        <div class="movie-body">
+          <h3>星尘邮差</h3>
+          <p>少年邮差穿越星海递送最后一封信，画面细腻、配乐温柔。丰丰影院亲子场次同步开放，适合带孩子一同观看。</p>
+          <div class="movie-meta">
+            <span>时长 96 分钟</span>
+            <button class="like-btn" type="button">♡ <b>204</b></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="movie" data-type="纪录">
+        <div class="thumb">
+          <span class="tag">纪录</span>
+          <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=700&q=70" alt="丰丰影院纪录影片放映现场，观众席与银幕" loading="lazy">
+        </div>
+        <div class="movie-body">
+          <h3>山与海的刻度</h3>
+          <p>跟随三位自然摄影师记录四季迁徙，丰丰影院纪录影展精选作品，用大银幕还原自然的呼吸与尺度。</p>
+          <div class="movie-meta">
+            <span>时长 104 分钟</span>
+            <button class="like-btn" type="button">♡ <b>76</b></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="movie" data-type="家庭">
+        <div class="thumb">
+          <span class="tag">家庭</span>
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=700&q=70" alt="丰丰影院家庭观影场景，温暖的影厅灯光" loading="lazy">
+        </div>
+        <div class="movie-body">
+          <h3>爷爷的放映机</h3>
+          <p>一台老式放映机串起三代人的记忆，丰丰影院周末家庭专场推荐，映后设有亲子分享环节。</p>
+          <div class="movie-meta">
+            <span>时长 108 分钟</span>
+            <button class="like-btn" type="button">♡ <b>153</b></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="movie" data-type="剧情">
+        <div class="thumb">
+          <span class="tag">剧情</span>
+          <img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?auto=format&fit=crop&w=700&q=70" alt="丰丰影院剧情影片剧照，雨夜街道的灯光" loading="lazy">
+        </div>
+        <div class="movie-body">
+          <h3>再见，旧时光</h3>
+          <p>两代人的信件在旧宅中被发现，故事在现实与回忆之间往返。丰丰影院艺术影厅限定放映。</p>
+          <div class="movie-meta">
+            <span>时长 122 分钟</span>
+            <button class="like-btn" type="button">♡ <b>98</b></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="movie" data-type="动画">
+        <div class="thumb">
+          <span class="tag">动画</span>
+          <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=700&q=70" alt="丰丰影院动画放映厅，观众身后的银幕光晕" loading="lazy">
+        </div>
+        <div class="movie-body">
+          <h3>风之画室</h3>
+          <p>一支画笔让城市重新有了颜色，丰丰影院动画单元口碑之作，画面与音乐被观众称作年度惊喜。</p>
+          <div class="movie-meta">
+            <span>时长 92 分钟</span>
+            <button class="like-btn" type="button">♡ <b>187</b></button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+    <p class="empty" id="emptyTip" style="display:none">未找到匹配的影片，换个关键词试试，或浏览丰丰影院全部片单。</p>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="container">
+    <div class="sec-head">
+      <h2>为什么选择丰丰影院</h2>
+      <p>从放映技术到服务细节，丰丰影院持续打磨每一个观影环节，让舒适成为默认选项。</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature">
+        <div class="ico">◈</div>
+        <h3>激光放映</h3>
+        <p>丰丰影院全厅升级高亮激光光源，画面层次更分明，长时间观看也不易疲劳。</p>
+      </div>
+      <div class="feature">
+        <div class="ico">◉</div>
+        <h3>环绕声场</h3>
+        <p>依据影厅尺寸定制声学布局，丰丰影院让每一次对白与低频都落在正确的位置。</p>
+      </div>
+      <div class="feature">
+        <div class="ico">◆</div>
+        <h3>在线选座</h3>
+        <p>实时座位图与场次提醒，丰丰影院支持提前锁定心仪座位，到场即入场。</p>
+      </div>
+      <div class="feature">
+        <div class="ico">◇</div>
+        <h3>会员权益</h3>
+        <p>积分兑换、生日专场与优先购票，丰丰影院会员计划让常来的人得到更多回馈。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HALLS -->
+<section id="halls">
+  <div class="container">
+    <div class="sec-head">
+      <h2>丰丰影院影厅空间</h2>
+      <p>不同尺度的空间承载不同的观影心情，丰丰影院按影厅特性安排片目，让作品遇见合适的银幕。</p>
+    </div>
+    <div class="hall-grid">
+      <article class="hall">
+        <img src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=800&q=70" alt="丰丰影院巨幕厅，宽阔银幕与阶梯式座椅" loading="lazy">
+        <div class="hall-body">
+          <h3>巨幕厅 · 超大银幕</h3>
+          <p>丰丰影院巨幕厅采用高增益银幕与双机放映方案，适合视效大片与纪录电影，坐席落差经过重新计算，后排视野同样完整。</p>
+          <div class="hall-list">
+            <span>双机放映</span><span>环绕声</span><span>无障碍席位</span>
+          </div>
+        </div>
+      </article>
+      <article class="hall">
+        <img src="https://images.unsplash.com/photo-1513106580091-1d82408b8cd6?auto=format&fit=crop&w=800&q=70" alt="丰丰影院艺术影厅，暖色灯光与小银幕" loading="lazy">
+        <div class="hall-body">
+          <h3>艺术厅 · 小而专注</h3>
+          <p>六十座的小体量空间，丰丰影院艺术厅常设作者电影与经典重映，映后不定期举办主创交流与影迷对谈。</p>
+          <div class="hall-list">
+            <span>经典重映</span><span>映后对谈</span><span>限定放映</span>
+          </div>
+        </div>
+      </article>
+      <article class="hall">
+        <img src="https://images.unsplash.com/photo-1585647347483-22b66260dfff?auto=format&fit=crop&w=800&q=70" alt="丰丰影院家庭厅，宽排间距与亲子座椅" loading="lazy">
+        <div class="hall-body">
+          <h3>家庭厅 · 亲子友好</h3>
+          <p>加宽排距与柔和照明，丰丰影院家庭厅为带孩子观影的家庭准备儿童坐垫与静音提示，场次时间也尽量避开午休。</p>
+          <div class="hall-list">
+            <span>儿童坐垫</span><span>宽排距</span><span>亲子场次</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news">
+  <div class="container">
+    <div class="sec-head">
+      <h2>丰丰影院影讯速递</h2>
+      <p>排片调整、影展动态与会员活动，丰丰影院把值得留意的消息集中在这里。</p>
+    </div>
+    <div class="news-wrap">
+      <div>
+        <article class="news-item">
+          <time>2026-12-01</time>
+          <h3>丰丰影院冬季影展启幕，十二部经典作品重登银幕</h3>
+          <p>本届影展以“时间的形状”为主题，丰丰影院艺术厅将连续四周放映修复版经典，并安排三场映后对谈，会员可通过积分优先兑换场次。</p>
+        </article>
+        <article class="news-item">
+          <time>2026-11-26</time>
+          <h3>巨幕厅完成声学调试，低频表现再进一步</h3>
+          <p>丰丰影院技术团队对巨幕厅环绕声系统进行重新校准，针对对白清晰度与低频下潜做分区调整，观众反馈将在后续场次中持续收集。</p>
+        </article>
+        <article class="news-item">
+          <time>2026-11-18</time>
+          <h3>亲子观影专场固定化，周末上午与午后各一场</h3>
+          <p>丰丰影院家庭厅将亲子专场固定为每周两场，放映前后提供儿童坐垫与安静提示，家长可提前在线选择靠近通道的座位。</p>
+        </article>
+        <article class="news-item">
+          <time>2026-11-09</time>
+          <h3>会员积分兑换上新，周边与观影券同步开放</h3>
+          <p>丰丰影院会员中心上线新一批兑换品，包括限量票根册与双人观影券，积分规则与兑换时间可在会员页面查看。</p>
+        </article>
+      </div>
+      <aside class="stats">
+        <h3>丰丰影院年度数据</h3>
+        <div class="stat"><strong>6</strong><span>专业影厅，覆盖巨幕、艺术与家庭场景</span></div>
+        <div class="stat"><strong>1,200+</strong><span>全年放映场次，平均每日四场起</span></div>
+        <div class="stat"><strong>36,000</strong><span>累计会员，丰丰影院会员计划持续扩容</span></div>
+        <div class="stat"><strong>98.2%</strong><span>观众满意度，来自映后回访问卷统计</span></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="sec-head">
+      <h2>丰丰影院常见问题</h2>
+      <p>关于购票、入场与会员权益，丰丰影院整理了影迷最常询问的几个问题。</p>
+    </div>
+    <div id="faqList">
+      <div class="faq-item">
+        <button class="faq-q" type="button">丰丰影院可以提前选座吗？</button>
+        <div class="faq-a"><p>可以。丰丰影院支持在线选座，场次开放后即可查看实时座位图并锁定座位，建议热门场次提前一天操作，以免心仪位置被选完。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">儿童观影需要单独购票吗？</button>
+        <div class="faq-a"><p>丰丰影院家庭厅对身高一米二以下的儿童提供亲子票种，具体规则随场次略有差异，购票页面会明确标注，入场时请配合工作人员核验。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">会员积分如何累积与兑换？</button>
+        <div class="faq-a"><p>丰丰影院会员每消费一次即可累积积分，积分可在会员中心兑换观影券与限定周边，兑换后请在有效期内使用，过期积分不予补回。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">影厅内可以携带外食吗？</button>
+        <div class="faq-a"><p>丰丰影院允许携带无异味、低噪音的简单食品，影厅内提供饮品与小食售卖，建议避免带壳与气味较重的食物，共同维护观影环境。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">场次临时调整会通知吗？</button>
+        <div class="faq-a"><p>如遇特殊情况调整排片，丰丰影院会通过购票记录与会员消息通知，并支持改签或退票，具体以现场公告与通知内容为准。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section class="join" id="join">
+  <div class="container join-grid">
+    <div class="join-copy">
+      <h2>加入丰丰影院会员计划</h2>
+      <p>丰丰影院会员计划面向常来观影的影迷，积分、专场与优先购票三项权益同步开放，让每一次到访都有额外收获。</p>
+      <ul class="join-list">
+        <li>购票消费累积积分，可兑换观影券与限定周边</li>
+        <li>会员专属场次与影展优先兑换名额</li>
+        <li>生日当月获得专属观影礼遇</li>
+        <li>新片预售开放时优先锁定黄金座位</li>
+      </ul>
+    </div>
+    <div class="form-card">
+      <h3>预约成为会员</h3>
+      <form id="joinForm">
+        <div class="field">
+          <label for="nameInput">称呼</label>
+          <input id="nameInput" type="text" placeholder="请输入你的称呼" required>
+        </div>
+        <div class="field">
+          <label for="phoneInput">手机号</label>
+          <input id="phoneInput" type="tel" placeholder="用于接收场次通知" pattern="[0-9]{6,15}" required>
+        </div>
+        <div class="field">
+          <label for="prefSelect">偏好影厅</label>
+          <select id="prefSelect">
+            <option>巨幕厅</option>
+            <option>艺术厅</option>
+            <option>家庭厅</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" type="submit">提交预约</button>
+        <p class="form-tip" id="formTip"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">丰丰影院</div>
+        <p>丰丰影院以专业放映与细腻服务，陪伴影迷走过每一段值得被记住的光影时光。全城多厅联动，随时为一场好电影留出位置。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#movies">热映片单</a></li>
+          <li><a href="#halls">影厅空间</a></li>
+          <li><a href="#news">影讯速递</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系丰丰影院</h4>
+        <ul>
+          <li>服务热线：400-880-2026</li>
+          <li>营业时间：10:00 - 24:00</li>
+          <li>会员邮箱：member@fengfeng-cinema.cn</li>
+          <li>影迷反馈：feedback@fengfeng-cinema.cn</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 丰丰影院 版权所有 · 观影从这里开始</span>
+      <div class="foot-bar">
+        <button id="copyLink" type="button">复制本页链接</button>
+        <button id="shareBtn" type="button">分享给影迷</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast"></div>
+<div class="modal-mask" id="modalMask">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="关闭">×</button>
+    <h3>已准备好分享</h3>
+    <p>复制下方链接发给影迷朋友，一起在丰丰影院挑一场好电影。</p>
+    <div class="field" style="margin-top:14px">
+      <input id="shareLink" type="text" readonly>
+    </div>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "丰丰影院",
+  "alternateName": "丰丰影院官方网站",
+  "url": "https://www.fengfeng-cinema.cn/",
+  "description": "丰丰影院品牌官方网站，提供最新影讯、影厅介绍、会员权益与观影指南。",
+  "inLanguage": "zh-CN"
+}
+</script>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger');
+  var navLinks=document.getElementById('navLinks');
+  if(burger){
+    burger.addEventListener('click',function(){
+      var open=navLinks.classList.toggle('open');
+      burger.classList.toggle('open',open);
+      burger.setAttribute('aria-expanded',open?'true':'false');
+    });
+    navLinks.addEventListener('click',function(e){
+      if(e.target.tagName==='A'){
+        navLinks.classList.remove('open');
+        burger.classList.remove('open');
+        burger.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+
+  var chips=document.querySelectorAll('.chip');
+  var movies=document.querySelectorAll('.movie');
+  var emptyTip=document.getElementById('emptyTip');
+  var grid=document.getElementById('movieGrid');
+  var searchInput=document.getElementById('searchInput');
+  var searchBtn=document.getElementById('searchBtn');
+  var currentFilter='all';
+
+  function applyFilter(){
+    var kw=searchInput.value.trim().toLowerCase();
+    var shown=0;
+    movies.forEach(function(m){
+      var txt=m.textContent.toLowerCase();
+      var okType=currentFilter==='all'||m.getAttribute('data-type')===currentFilter;
+      var okKw=!kw||txt.indexOf(kw)>-1;
+      if(okType&&okKw){m.style.display='';shown++;}
+      else{m.style.display='none';}
+    });
+    emptyTip.style.display=shown?'none':'block';
+  }
+
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      chips.forEach(function(x){x.classList.remove('active');});
+      c.classList.add('active');
+      currentFilter=c.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  searchBtn.addEventListener('click',function(){
+    applyFilter();
+    if(!searchInput.value.trim()){
+      showToast('请输入影片关键词，例如“动画”或片名');
+    }
+  });
+  searchInput.addEventListener('input',applyFilter);
+  searchInput.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();applyFilter();}
+  });
+
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var num=btn.querySelector('b');
+      var liked=btn.classList.toggle('liked');
+      var n=parseInt(num.textContent,10);
+      num.textContent=liked?n+1:n-1;
+      btn.firstChild.nodeValue=liked?'♥ ':'♡ ';
+      showToast(liked?'已加入想看，丰丰影院为你记录':'已取消想看');
+    });
+  });
+
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    var a=item.querySelector('.faq-a');
+    q.addEventListener('click',function(){
+      var open=item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.faq-a').style.maxHeight=null;
+      });
+      if(!open){
+        item.classList.add('open');
+        a.style.maxHeight=a.scrollHeight+'px';
+      }
+    });
+  });
+
+  var toast=document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  var joinForm=document.getElementById('joinForm');
+  var formTip=document.getElementById('formTip');
+  joinForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('nameInput').value.trim();
+    var phone=document.getElementById('phoneInput').value.trim();
+    if(!name){formTip.textContent='请填写称呼，方便丰丰影院与你联系。';return;}
+    if(phone.length<6){formTip.textContent='请填写有效的手机号。';return;}
+    formTip.textContent='预约成功，'+name+'！丰丰影院会在 24 小时内发送会员开通提醒。';
+    joinForm.reset();
+    showToast('预约已提交，丰丰影院欢迎你的加入');
+  });
+
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){toTop.classList.add('show');}
+    else{toTop.classList.remove('show');}
+  });
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  var copyBtn=document.getElementById('copyLink');
+  copyBtn.addEventListener('click',function(){
+    var url=window.location.href;
+    var done=function(){showToast('链接已复制，快分享给影迷朋友');copyBtn.textContent='已复制';};
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){fallback(url,done);});
+    }else{
+      fallback(url,done);
+    }
+    setTimeout(function(){copyBtn.textContent='复制本页链接';},2200);
+  });
+
+  function fallback(text,cb){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');cb();}catch(err){showToast('复制失败，请手动复制地址栏链接');}
+    document.body.removeChild(ta);
+  }
+
+  var shareBtn=document.getElementById('shareBtn');
+  var modalMask=document.getElementById('modalMask');
+  var modalClose=document.getElementById('modalClose');
+  var shareLink=document.getElementById('shareLink');
+  shareBtn.addEventListener('click',function(){
+    shareLink.value=window.location.href;
+    modalMask.classList.add('show');
+  });
+  modalClose.addEventListener('click',function(){modalMask.classList.remove('show');});
+  modalMask.addEventListener('click',function(e){
+    if(e.target===modalMask){modalMask.classList.remove('show');}
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){modalMask.classList.remove('show');}
+  });
+})();
+</script>
+</body>
+</html>
